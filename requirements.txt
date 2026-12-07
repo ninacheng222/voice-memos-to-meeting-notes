@@ -1,0 +1,5 @@
+# 轉錄（Apple Silicon 專用）
+mlx-whisper
+huggingface_hub
+# 簡轉繁（選填，沒裝則略過轉換）
+opencc-python-reimplemented
