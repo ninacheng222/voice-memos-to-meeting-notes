@@ -1,4 +1,4 @@
-# voice-to-meeting-notes
+# voice-memos-to-meeting-notes
 
 把語音筆記轉成逐字稿，摘要後寫進 Notion。
 
@@ -26,8 +26,8 @@
 ## 安裝
 
 ```bash
-git clone https://github.com/<you>/voice-to-meeting-notes.git
-cd voice-to-meeting-notes
+git clone https://github.com/ninacheng222/voice-memos-to-meeting-notes.git
+cd voice-memos-to-meeting-notes
 ./setup.sh                 # 建 venv、裝 requirements.txt、下載模型、設定 launchd
 cp .env.example .env       # 填入設定
 chmod 600 .env
