@@ -102,6 +102,10 @@ chmod 600 .env
 
 ## Notion 頁面長相
 
+![Notion 頁面範例：一段 Mock interview（模擬面試）錄音的摘要](screenshot.png)
+
+*範例：一段模擬面試（Mock interview）錄音，人名與公司皆為虛構。*
+
 - 主頁：Action items（沒有就寫「無」）、Meeting minutes（每段 3–5 個重點，標題帶時間點）
 - 子頁「逐字稿 Transcript」：帶時間戳的原文
 - 模擬面試練習會把 `type` 填成 `Mock interview`，標題格式為「主題 角色 階段:細節」
