@@ -12,12 +12,14 @@
 - Python 3.11 以上、ffmpeg（`setup.sh` 會用 Homebrew 安裝）
 - 一個 Notion 帳號
 - 摘要用其中一種：[Claude Code](https://claude.com/claude-code)（已登入）或 `ANTHROPIC_API_KEY`
-- 選填：[Ollama](https://ollama.com)，Claude 額度用完時當備援
+- Optional：[Ollama](https://ollama.com) 本地模型。Claude 額度用完時，改用本地模型做摘要
 
 ## 隱私
 
 - 轉錄在本機執行，音檔不會上傳。
 - 逐字稿全文會送給摘要用的 LLM 服務與 Notion。
+- 如果想完全在本機處理，轉錄時加 `--no-notion`：`python scripts/stt_watch.py --no-notion`。這樣只產生逐字稿，不會呼叫 LLM，也不會寫 Notion。
+- 目前沒有「純本地摘要」的選項。Ollama 只在 Claude 額度用完時當備援。
 - `inbox/`、`transcripts/`、`logs/`、`.env`、`eval/runs/` 都在 `.gitignore`。不要 commit 它們。
 - 錄音前請先取得所有與會者同意，並遵守當地法律與你所屬組織的規定。
 
@@ -83,6 +85,9 @@ chmod 600 .env
    python scripts/stt_watch.py --once   # 處理現有檔案後結束（--force 重轉）
    ```
 
+   轉錄完成後，`stt_watch.py` 會自動摘要並同步到 Notion。只想轉錄就加 `--no-notion`。
+   處理完的原始音檔預設移到垃圾桶。用 `STT_ORIGINAL=keep`（保留）或 `delete`（刪除）改變行為。
+
    輸出在 `transcripts/<名稱>.md`（含 `## 時間軸`）與 `.txt`。
 3. 先預覽摘要，不寫 Notion：
 
@@ -108,7 +113,6 @@ chmod 600 .env
 
 - 主頁：Action items（沒有就寫「無」）、Meeting minutes（每段 3–5 個重點，標題帶時間點）
 - 子頁「逐字稿 Transcript」：帶時間戳的原文
-- 模擬面試練習會把 `type` 填成 `Mock interview`，標題格式為「主題 角色 階段:細節」
 
 ## 客製化
 

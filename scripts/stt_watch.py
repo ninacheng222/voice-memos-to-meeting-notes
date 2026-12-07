@@ -165,7 +165,7 @@ def resolve_forced_mode(path: Path, inbox: Path):
     return LANG if LANG in ("en", "zh", "mix") else None
 
 
-def process(path: Path, inbox: Path, out_dir: Path):
+def process(path: Path, inbox: Path, out_dir: Path, notion=True):
     log(f"轉錄中: {path.name}")
     t0 = time.time()
     result, mode = transcribe(path, resolve_forced_mode(path, inbox))
@@ -185,7 +185,7 @@ def process(path: Path, inbox: Path, out_dir: Path):
     (out_dir / f"{stem}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     notion_ok = True
-    if text:  # 轉錄完 -> 產生 meeting minutes 並寫入 Notion（失敗不影響逐字稿；下次觸發會補傳）
+    if text and notion:  # 轉錄完 -> 產生 meeting minutes 並寫入 Notion（失敗不影響逐字稿；下次觸發會補傳）
         try:
             import notion_sync
             res = notion_sync.publish(stem, text)
@@ -218,6 +218,7 @@ def iter_inbox(inbox: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
+    ap.add_argument("--no-notion", action="store_true", help="只轉錄，不呼叫 LLM、不寫 Notion（逐字稿與摘要都留在本機）")
     ap.add_argument("--force", action="store_true", help="忽略既有逐字稿，重新轉錄")
     ap.add_argument("--interval", type=float, default=5)
     args = ap.parse_args()
@@ -242,7 +243,7 @@ def main():
                 sizes[p] = size
                 continue
             try:
-                process(p, inbox, out_dir)
+                process(p, inbox, out_dir, notion=not args.no_notion)
             except Exception as e:  # noqa: BLE001
                 log(f"失敗: {p.name}: {e}")
                 failed.add(p)
